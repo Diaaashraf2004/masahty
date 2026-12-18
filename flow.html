@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>مساحتي — جرّب</title>
+<style>
+  :root{
+    --bg:#fff; --chrome:#f7f7f6; --chrome-2:#f1f1ef; --line:#e8e7e3; --line-2:#dcdad4;
+    --ink:#1c1c1a; --ink-2:#54524d; --ink-3:#8b8880; --accent:#5a63c7; --accent-soft:#ececfb;
+    --ok:#2f7a5b; --ok-soft:#e8f3ee; --pad:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#d9d8d4;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .phone{max-width:420px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+  .bar{display:flex;align-items:center;gap:8px;padding:10px var(--pad);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+  .ws{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+  .ws-mark{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+  .ws-name{font-size:14px;font-weight:600}
+  .chev{width:12px;height:12px;color:var(--ink-3)}
+  .icon-btn{width:32px;height:32px;border-radius:8px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink-2)}
+  .scroll{flex:1;overflow-y:auto;padding-bottom:20px}
+  .section{padding:14px var(--pad) 2px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase;margin-bottom:7px;display:block}
+  .card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .card-body{padding:14px 14px 12px}
+  .eyebrow{font-size:11px;color:var(--ink-3);margin-bottom:5px}
+  .card-title{font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.4}
+  .card-sub{font-size:13px;color:var(--ink-2);margin-top:4px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--chrome)}
+  .btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .meta{font-size:12px;color:var(--ink-3)}
+  .pick{display:flex;flex-direction:column}
+  .pick button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;border:0;border-bottom:1px solid var(--line);
+    background:none;font-family:inherit;text-align:right;color:var(--ink);font-size:14.5px;width:100%}
+  .pick button:last-child{border-bottom:0}
+  .pick .t{flex:1;min-width:0}
+  .pick .h{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .ring{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);flex:none}
+  .done-row{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--ink-2);padding:4px 0}
+  .check{width:18px;height:18px;border-radius:6px;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+  /* progress */
+  .prog{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+  .prog-top{display:flex;align-items:flex-end;gap:10px}
+  .big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .big small{font-size:13px;font-weight:500;color:var(--ink-3);letter-spacing:0}
+  .prog-note{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.55}
+  .strip{display:flex;gap:5px;margin-top:12px;direction:ltr}
+  .d{flex:1;height:26px;border-radius:6px;background:var(--chrome);border:1px solid var(--line);display:grid;place-items:center;font-size:9px;color:#c3c0b9}
+  .d.on{background:var(--ok-soft);border-color:#cfe6da;color:var(--ok);font-size:10px}
+  .d.today{outline:1.5px solid var(--ink);outline-offset:1px}
+  .legend{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--ink-3)}
+  .dot{width:8px;height:8px;border-radius:3px;display:inline-block;margin-inline-end:4px;vertical-align:middle}
+  .pulse{animation:pulse .6s ease}
+  @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:var(--ink);color:#fff;font-size:13px;
+    padding:9px 15px;border-radius:9px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none;max-width:330px;text-align:center}
+  .toast.show{opacity:1}
+  .nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;border-top:1px solid var(--line);
+    background:rgba(255,255,255,.95);backdrop-filter:blur(12px);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30}
+  .nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink-3);font-family:inherit;padding:4px 0}
+  .nav button.on{color:var(--ink)}
+  .nav .plus{width:38px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;justify-self:center}
+  .demo-hint{position:fixed;inset:auto 0 0 0;background:#fffbe8;border-top:1px solid #eadfae;color:#6b5a1e;font-size:12px;padding:7px 14px;text-align:center;z-index:70;display:none}
+  body.demo .demo-hint{display:block}
+  svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .fade{transition:opacity .25s}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="bar">
+    <div class="ws"><span class="ws-mark">م</span><span class="ws-name">مساحتي</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button class="icon-btn" aria-label="بحث"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" aria-label="المزيد" onclick="resetDemo()"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+  </div>
+
+  <div class="scroll">
+    <!-- step card -->
+    <div class="section">
+      <div class="card" id="card">
+        <div class="card-body">
+          <div class="eyebrow" id="eyebrow">النهاردة</div>
+          <div class="card-title" id="ctitle">اختار حاجة صغيرة تبدأ بيها</div>
+          <div class="card-sub" id="csub">حاجة تخلص في 5 دقايق. واحدة بس، مش قائمة.</div>
+        </div>
+        <div class="pick" id="picker"></div>
+        <div class="card-foot" id="cfoot">
+          <span class="meta" id="cmeta">3 اختيارات · 5 دقايق</span>
+          <button class="btn btn-primary" id="cmain" onclick="mainAction()">ابدأ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- progress -->
+    <div class="section">
+      <span class="sec-title">تقدّمك</span>
+      <div class="prog">
+        <div class="prog-top" style="display:block">
+          <div class="big"><span id="count">12</span></div>
+          <div class="meta" style="margin-top:4px">خطوة خلصتها من أول ما بدأت</div>
+        </div>
+        <div class="prog-note">اليوم الفاضي بيعدّي من غير ما يمسح حاجة. الرقم بيزيد بس، مش بيبدأ من الصفر.</div>
+        <div class="strip" id="strip"></div>
+        <div class="legend"><span><span class="dot" style="background:var(--ok-soft);border:1px solid #cfe6da"></span>يوم فيه خطوة</span>
+          <span><span class="dot" style="background:var(--chrome);border:1px solid var(--line)"></span>يوم فاضي</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="sec-title">آخر خطوات</span>
+      <div id="recent" class="fade"></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="on"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+    <button><svg width="19" height="19" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>بحث</button>
+    <button onclick="openSheet()"><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <button><svg width="19" height="19" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>النهاردة</button>
+    <button><svg width="19" height="19" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>تنبيهات</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<div class="demo-hint">نسخة تجريبية: الأرقام دي محفوظة في المتصفح ده وبتزيد لما تدوس «خلصتها». مفيش بيانات حقيقية.</div>
+
+<script>
+const KEY='masahty.trial.v1';
+const STEPS=[
+  {id:'s1',t:'أكتب 3 سطور في صفحة «الأسعار»',h:'5 دقايق · شغل'},
+  {id:'s2',t:'أبعت رسالة متابعة للعميل',h:'دقيقتين · شغل'},
+  {id:'s3',t:'أراجع مصاريف الشهر',h:'10 دقايق · شخصي'},
+];
+const seed=()=>({count:12,chosen:null,started:false,done:false,doneToday:[1,0,1,0,0,1,1,0,0,0,0,1,1,0],recent:['أقفل عرض السعر','أجمع ملاحظات العميل'],last:'أقفل عرض السعر'});
+let st=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function resetDemo(){st=seed();save();render()}
+const $=id=>document.getElementById(id);
+function render(){
+  const c=$('card');
+  if(!st.chosen){
+    $('eyebrow').textContent='النهاردة'; $('ctitle').textContent='اختار حاجة صغيرة تبدأ بيها';
+    $('csub').textContent='حاجة تخلص في 5 دقايق. واحدة بس، مش قائمة.';
+    $('cmeta').textContent='3 اختيارات · 5 دقايق'; $('cmain').textContent='ابدأ'; $('cmain').className='btn btn-primary';
+    $('picker').classList.remove('hidden');
+    $('picker').innerHTML=STEPS.map(s=>`<button onclick="choose('${s.id}')"><span class="ring"></span><span class="t">${s.t}<span class="h">${s.h}</span></span></button>`).join('');
+  } else {
+    const s=STEPS.find(x=>x.id===st.chosen);
+    $('picker').classList.add('hidden'); $('picker').innerHTML='';
+    $('eyebrow').textContent = st.done ? 'خلصتها' : 'الخطوة اللي بدأت بيها';
+    $('ctitle').textContent=s.t; $('csub').textContent=s.h;
+    if(st.done){
+      $('cmeta').innerHTML='<span style="color:#2f7a5b">✓ خطوة زيادة</span>';
+      $('cmain').textContent='خطوة تانية'; $('cmain').className='btn';
+    } else {
+      $('cmeta').textContent = st.started ? 'شغّالة دلوقتي' : 'جاهزة';
+      $('cmain').textContent = st.started ? 'خلصتها' : 'بدأت';
+      $('cmain').className = st.started ? 'btn btn-ok' : 'btn btn-primary';
+    }
+  }
+  $('count').textContent=st.count;
+  $('strip').innerHTML=st.doneToday.map((v,i)=>{
+    const today=i===st.doneToday.length-1;
+    return `<span class="d ${v?'on':''} ${today?'today':''}">${v?'✓':''}</span>`;
+  }).join('');
+  $('recent').innerHTML = st.recent.length
+    ? st.recent.slice(0,3).map(r=>`<div class="done-row"><span class="check"><svg width="11" height="11" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>${r}</div>`).join('')
+    : '<div class="meta">لسه مفيش خطوات.</div>';
+}
+function choose(id){st.chosen=id;st.started=false;st.done=false;save();render();toast('تمام. خطوة واحدة بس')}
+function mainAction(){
+  if(!st.chosen){choose(STEPS[0].id);return}
+  if(!st.started){st.started=true;save();render();toast('5 دقايق بس. ابدأ');return}
+  if(!st.done){
+    st.done=true;st.count+=1;st.doneToday[st.doneToday.length-1]=1;
+    const s=STEPS.find(x=>x.id===st.chosen);
+    st.recent.unshift(s.t); st.last=s.t; save();render();
+    $('count').classList.add('pulse'); setTimeout(()=>$('count').classList.remove('pulse'),650);
+    toast('خطوة زيادة. بقى عندك '+st.count+' خطوة، ومفيش حاجة اتمسحت');
+    return;
+  }
+  st.chosen=null;st.started=false;st.done=false;save();render();
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+function openSheet(){toast('من هنا تضيف صفحة أو مهمة')}
+render();
+
+/* ---- deterministic driver for the walkthrough video ---- */
+window.seek=function(t){
+  // t in seconds
+  if(t<0.1){st=seed();save();render();document.body.classList.remove('demo');return}
+  st=seed();
+  if(t<2.6){render();return}
+  if(t<4.2){st.chosen='s1';render();return}
+  if(t<6.4){st.chosen='s1';st.started=true;render();return}
+  if(t<9.2){st.chosen='s1';st.started=true;st.done=true;st.count=13;st.doneToday[st.doneToday.length-1]=1;
+            st.recent=['أكتب 3 سطور في صفحة «الأسعار»','أقفل عرض السعر','أجمع ملاحظات العميل'];render();return}
+  st.chosen='s1';st.started=true;st.done=true;st.count=13;st.doneToday[st.doneToday.length-1]=1;
+  st.recent=['أكتب 3 سطور في صفحة «الأسعار»','أقفل عرض السعر','أجمع ملاحظات العميل'];render();
+  document.querySelector('.prog').style.outline='2px solid #5a63c7';return;
+};
+const _t=new URLSearchParams(location.search).get('t');
+if(_t!==null){window.seek(parseFloat(_t));}
+window.cap=function(text){let c=document.getElementById('cap');
+  if(!c){c=document.createElement('div');c.id='cap';document.body.appendChild(c);
+    c.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(20,20,18,.92);color:#fff;font-size:19px;line-height:1.5;padding:16px 18px 20px;text-align:center;z-index:99;font-weight:600';}
+  c.textContent=text;};
+</script>
+</body>
+</html>
