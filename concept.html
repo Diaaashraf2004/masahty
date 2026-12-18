@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>مساحتي — تصور</title>
+<style>
+  :root{
+    --bg:#ffffff; --chrome:#f7f7f6; --chrome-2:#f1f1ef; --line:#e8e7e3; --line-strong:#dcdad4;
+    --ink:#1c1c1a; --ink-2:#54524d; --ink-3:#8b8880; --accent:#5a63c7; --accent-soft:#ececfb;
+    --ok:#2f7a5b; --ok-soft:#e8f3ee; --warn:#a8602a;
+    --r:10px; --r-sm:8px;
+    --pad:16px; --row:44px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#d9d8d4;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .phone{max-width:420px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column}
+  /* ---------- top bar ---------- */
+  .bar{display:flex;align-items:center;gap:8px;padding:10px var(--pad);border-bottom:1px solid var(--line);
+       background:var(--bg);position:sticky;top:0;z-index:20}
+  .ws{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+  .ws-mark{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;
+           font-size:12px;font-weight:600;flex:none}
+  .ws-name{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chev{width:12px;height:12px;color:var(--ink-3);flex:none}
+  .icon-btn{width:32px;height:32px;border-radius:8px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink-2)}
+  .icon-btn:active{background:var(--chrome-2)}
+  /* ---------- content ---------- */
+  .scroll{flex:1;overflow-y:auto;padding-bottom:96px}
+  .section{padding:13px var(--pad) 3px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+  .sec-act{font-size:12px;color:var(--ink-3);background:none;border:0;padding:2px 0}
+  .searchbar{display:flex;align-items:center;gap:8px;margin:10px var(--pad) 0;height:36px;padding:0 10px;
+    border:1px solid var(--line);border-radius:9px;background:var(--chrome);color:var(--ink-3);font-size:13.5px}
+  .searchbar .k{margin-inline-start:auto;font-size:11px;border:1px solid var(--line-strong);border-radius:4px;padding:0 5px;background:#fff}
+  .tabs{display:flex;gap:14px;padding:10px var(--pad) 0;border-bottom:1px solid var(--line);margin-top:8px}
+  .tab{background:none;border:0;font-family:inherit;font-size:13.5px;color:var(--ink-3);padding:0 0 8px;position:relative}
+  .tab.on{color:var(--ink);font-weight:600}
+  .tab.on:after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--ink);border-radius:2px}
+  .props{display:flex;gap:8px;padding:10px var(--pad) 0;flex-wrap:wrap}
+  .prop{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);border:1px solid var(--line);
+        border-radius:6px;padding:3px 8px;background:#fff}
+  .prop b{font-weight:500;color:var(--ink)}
+  /* today card */
+  .card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg)}
+  .card-top{padding:12px 14px 10px}
+  .eyebrow{font-size:11px;color:var(--ink-3);margin-bottom:4px}
+  .card-title{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .card-sub{font-size:13px;color:var(--ink-2);margin-top:3px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-top:1px solid var(--line);background:var(--chrome)}
+  .btn{height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+       font-size:13px;font-weight:600;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meta{font-size:12px;color:var(--ink-3)}
+  /* rows / tree */
+  .tree{display:flex;flex-direction:column}
+  .row{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 2px;border-radius:var(--r-sm);
+       background:none;border:0;width:100%;text-align:right;font-family:inherit;color:var(--ink);font-size:14px}
+  .row:active{background:var(--chrome-2)}
+  .row .ico{width:18px;height:18px;flex:none;color:var(--ink-3);display:grid;place-items:center}
+  .row .label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .sub{font-size:12px;color:var(--ink-3);flex:none}
+  .row.child{padding-right:26px}
+  .row.page .label{font-weight:400}
+  .row.space .label{font-weight:600}
+  .tw{width:16px;height:16px;flex:none;color:var(--ink-3);display:grid;place-items:center}
+  .new-row{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 2px;color:var(--ink-3);font-size:13px;
+           background:none;border:0;font-family:inherit}
+  /* habits strip kept small, not the headline */
+  .strip{display:flex;gap:6px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+  .dot{width:22px;height:22px;border-radius:6px;border:1px solid var(--line-strong);display:grid;place-items:center;
+       font-size:10px;color:var(--ink-3)}
+  .dot.on{background:var(--ok-soft);border-color:#c8e2d6;color:var(--ok)}
+  /* ---------- page canvas ---------- */
+  .crumb{display:flex;align-items:center;gap:6px;padding:10px var(--pad) 0;font-size:12px;color:var(--ink-3);flex-wrap:wrap}
+  .crumb b{font-weight:500;color:var(--ink-2)}
+  .page-head{padding:8px var(--pad) 0}
+  .p-ico{font-size:26px;line-height:1}
+  .p-title{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.25}
+  .p-meta{font-size:12px;color:var(--ink-3)}
+  .blocks{padding:12px var(--pad) 84px}
+  .blk{margin-bottom:13px}
+  .blk h3{font-size:15px;font-weight:650;margin:0 0 5px;letter-spacing:-.01em}
+  .blk p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+  .check{display:flex;align-items:flex-start;gap:9px;min-height:32px;font-size:14.5px;line-height:1.5}
+  .box{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--line-strong);flex:none;margin-top:3px;display:grid;place-items:center}
+  .box.on{background:var(--ok);border-color:var(--ok);color:#fff}
+  .check.done span{color:var(--ink-3);text-decoration:line-through}
+  .kv{display:flex;align-items:center;gap:10px;min-height:36px;border-bottom:1px solid var(--line);font-size:14px}
+  .kv:last-child{border-bottom:0}
+  .chip{font-size:11px;padding:2px 7px;border-radius:5px;background:var(--chrome-2);color:var(--ink-2);flex:none}
+  .chip.hot{background:var(--accent-soft);color:var(--accent)}
+  .ghost{display:flex;align-items:center;gap:8px;min-height:38px;color:var(--ink-3);font-size:14px;border:0;background:none;font-family:inherit;width:100%;text-align:right}
+  /* ---------- block toolbar ---------- */
+  .toolbar{position:sticky;bottom:64px;margin:0 var(--pad) 8px;display:flex;align-items:center;gap:2px;
+           background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(20,20,18,.07)}
+  .tb{width:34px;height:30px;border-radius:7px;border:0;background:none;display:grid;place-items:center;color:var(--ink-2)}
+  .tb:active{background:var(--chrome-2)}
+  .tb-sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+  /* ---------- bottom nav ---------- */
+  .nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+       border-top:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+       padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30}
+  .nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;
+              font-size:10px;color:var(--ink-3);font-family:inherit;padding:4px 0}
+  .nav button.on{color:var(--ink)}
+  .nav .plus{width:38px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;justify-self:center}
+  /* ---------- sheet ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(20,20,18,.28);display:none;z-index:40}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-width:420px;margin:0 auto;background:#fff;border-radius:14px 14px 0 0;
+         padding:8px 10px calc(14px + env(safe-area-inset-bottom));z-index:50;display:none;
+         box-shadow:0 -12px 40px rgba(20,20,18,.18)}
+  .sheet.open,.scrim.open{display:block}
+  .grab{width:36px;height:4px;border-radius:2px;background:var(--line-strong);margin:4px auto 8px}
+  .sheet h4{margin:2px 8px 8px;font-size:11px;letter-spacing:.06em;color:var(--ink-3);font-weight:600;text-transform:uppercase}
+  .s-item{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 8px;border-radius:9px;width:100%;
+          background:none;border:0;font-family:inherit;font-size:15px;color:var(--ink);text-align:right}
+  .s-item:active{background:var(--chrome-2)}
+  .s-item .ico{width:30px;height:30px;border-radius:8px;background:var(--chrome);display:grid;place-items:center;color:var(--ink-2);flex:none}
+  .s-item .k{margin-inline-start:auto;font-size:11px;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:#fff;font-size:13px;
+         padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .18s;z-index:60;pointer-events:none}
+  .toast.show{opacity:1}
+  svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .view{display:none}.view.on{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="bar">
+    <div class="ws">
+      <span class="ws-mark">م</span>
+      <span class="ws-name">مساحتي</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <button class="icon-btn" aria-label="بحث"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" aria-label="المزيد"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+  </div>
+
+  <div class="scroll">
+    <!-- ============ HOME ============ -->
+    <section class="view on" id="v-home">
+      <div class="searchbar">
+        <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        ابحث أو اكتب أمر…
+        <span class="k">/</span>
+      </div>
+      <div class="section">
+        <div class="card">
+          <div class="card-top">
+            <div class="eyebrow">الخطوة الجاية</div>
+            <div class="card-title">افتح «خطة الأسبوع» وحدّد ٣ حاجات بس</div>
+            <div class="card-sub">آخر مرة كتبت فيها كان يوم الأربع.</div>
+          </div>
+          <div class="card-foot">
+            <span class="meta">شغل › خطة الأسبوع</span>
+            <button class="btn btn-primary" onclick="go('page')">افتح</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><span class="sec-title">النهاردة</span><button class="sec-act" onclick="toast('كل المهام')">الكل</button></div>
+        <div class="tree">
+          <button class="row" onclick="toast('اتعلمت')">
+            <span class="ico"><span class="box" style="margin:0"></span></span>
+            <span class="label">أكتب أول نسخة من صفحة «الأسعار»</span><span class="sub">شغل</span>
+          </button>
+          <button class="row" onclick="toast('اتعلمت')">
+            <span class="ico"><span class="box" style="margin:0"></span></span>
+            <span class="label">مراجعة العميل الساعة ٤</span><span class="sub">شغل</span>
+          </button>
+          <button class="row" onclick="toast('اتعلمت')">
+            <span class="ico"><span class="box" style="margin:0"></span></span>
+            <span class="label">أراجع مصاريف الشهر</span><span class="sub">شخصي</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head">
+          <span class="sec-title">المساحات</span>
+          <button class="sec-act" onclick="openSheet()">+ مساحة</button>
+        </div>
+        <div class="tree" id="tree"></div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><span class="sec-title">آخر ما فتحت</span></div>
+        <div class="tree">
+          <button class="row page" onclick="go('page')">
+            <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span>
+            <span class="label">خطة الأسبوع</span><span class="sub">5 دقايق</span>
+          </button>
+          <button class="row page" onclick="go('page')">
+            <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span>
+            <span class="label">عملاء — متابعة</span><span class="sub">امبارح</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE ============ -->
+    <section class="view" id="v-page">
+      <div class="crumb">
+        <span>المساحات</span><span>›</span><span>شغل</span><span>›</span><b>خطة الأسبوع</b>
+      </div>
+      <div class="page-head">
+        <div class="p-ico" style="color:#6b6862"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></div>
+        <h1 class="p-title">خطة الأسبوع</h1>
+        <div class="p-meta">آخر تعديل النهاردة 3:40 م · 5 بلوكات</div>
+      </div>
+      <div class="tabs">
+        <button class="tab on">محتوى</button>
+        <button class="tab" onclick="toast('مهام الصفحة')">مهام ٣</button>
+        <button class="tab" onclick="toast('ملفات الصفحة')">ملفات</button>
+      </div>
+      <div class="props">
+        <span class="prop">المساحة <b>شغل</b></span>
+        <span class="prop">الحالة <b>شغال</b></span>
+        <span class="prop">آخر تعديل <b>٣:٤٠ م</b></span>
+      </div>
+      <div class="blocks">
+        <div class="blk">
+          <h3>التركيز</h3>
+          <p>أسبوع واحد، ٣ نتايج بس. أي حاجة تانية تتأجل للأسبوع اللي بعده.</p>
+        </div>
+        <div class="blk">
+          <div class="check done"><span class="box on"><svg width="11" height="11" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span><span>أجمع ملاحظات العميل في صفحة واحدة</span></div>
+          <div class="check done"><span class="box on"><svg width="11" height="11" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span><span>أقفل عرض السعر</span></div>
+          <div class="check"><span class="box"></span><span>أكتب أول نسخة من صفحة «الأسعار»</span></div>
+          <div class="check"><span class="box"></span><span>مراجعة مع نفسي يوم الخميس</span></div>
+        </div>
+        <div class="blk">
+          <h3>الأيام</h3>
+          <div class="kv"><span class="chip hot">السبت</span><span>الأسعار — مسودة أولى</span></div>
+          <div class="kv"><span class="chip">الأحد</span><span>مراجعة العميل</span></div>
+          <div class="kv"><span class="chip">الخميس</span><span>مراجعة أسبوعية</span></div>
+        </div>
+        <div class="blk">
+          <h3>تحت الصفحة</h3>
+          <button class="row page" onclick="go('page')"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span><span class="label">ملاحظات العميل</span><span class="sub">3 بلوكات</span></button>
+          <button class="row page" onclick="go('page')"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span><span class="label">أفكار الأسعار</span><span class="sub">7 بلوكات</span></button>
+          <button class="new-row" onclick="toast('صفحة جديدة جوه الصفحة')"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> صفحة جوه الصفحة</button>
+        </div>
+        <button class="ghost" onclick="toast('اختر نوع البلوك')"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> أضف بلوك</button>
+      </div>
+      <div class="toolbar">
+        <button class="tb" onclick="toast('بلوك جديد')"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <span class="tb-sep"></span>
+        <button class="tb" onclick="toast('قائمة مهام')"><svg width="17" height="17" viewBox="0 0 24 24"><path d="m5 7 2 2 3-3"/><path d="M13 8h6"/><path d="m5 15 2 2 3-3"/><path d="M13 16h6"/></svg></button>
+        <button class="tb" onclick="toast('جدول')"><svg width="17" height="17" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/></svg></button>
+        <button class="tb" onclick="toast('عنوان')"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M6 5h12M12 5v14"/></svg></button>
+        <button class="tb" onclick="toast('إشارة لشخص')"><svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="nav">
+    <button id="nav-home" class="on" onclick="go('home')">
+      <svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية
+    </button>
+    <button onclick="toast('بحث في كل المساحة')">
+      <svg width="19" height="19" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>بحث
+    </button>
+    <button onclick="openSheet()"><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <button onclick="toast('النهاردة: ٣ حاجات')">
+      <svg width="19" height="19" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>النهاردة
+    </button>
+    <button onclick="toast('الإشعارات')">
+      <svg width="19" height="19" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>تنبيهات
+    </button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <h4>إضافة</h4>
+  <button class="s-item" onclick="closeSheet();toast('صفحة جديدة')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span>صفحة جديدة<span class="k">P</span></button>
+  <button class="s-item" onclick="closeSheet();toast('مهمة')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="m5 7 2 2 3-3"/><path d="M13 8h6"/></svg></span>مهمة<span class="k">T</span></button>
+  <button class="s-item" onclick="closeSheet();toast('عادة')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></span>عادة<span class="k">H</span></button>
+  <button class="s-item" onclick="closeSheet();toast('ملاحظة سريعة')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span>ملاحظة سريعة<span class="k">N</span></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SPACES = [
+  {name:'شغل', pages:[['خطة الأسبوع',true],['عملاء — متابعة',false],['الأسعار',false]]},
+  {name:'شخصي', pages:[['ميزانية الشهر',false],['قراءة',false]]},
+  {name:'دراسة', pages:[['كورس التصميم',false]]},
+];
+const tree = document.getElementById('tree');
+SPACES.forEach((s,i)=>{
+  const row=document.createElement('button');
+  row.className='row space';
+  row.innerHTML=`<span class="tw"><svg width="13" height="13" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></span>
+    <span class="label">${s.name}</span><span class="sub">${s.pages.length}</span>`;
+  tree.appendChild(row);
+  const box=document.createElement('div');
+  box.className='kids';
+  s.pages.forEach(p=>{
+    const r=document.createElement('button');
+    r.className='row child page';
+    r.innerHTML=`<span class="ico"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span><span class="label">${p[0]}</span>`;
+    r.onclick=()=>go('page');
+    box.appendChild(r);
+  });
+  if(i===0) tree.appendChild(box); else { row.onclick=()=>{ box.style.display = box.style.display==='none'?'block':'none'; }; tree.appendChild(box); box.style.display='none'; }
+});
+const nl=document.createElement('button');
+nl.className='new-row';
+nl.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> صفحة جديدة في مساحة';
+nl.onclick=()=>toast('صفحة جديدة');
+tree.appendChild(nl);
+
+function go(v){
+  document.getElementById('v-home').classList.toggle('on', v==='home');
+  document.getElementById('v-page').classList.toggle('on', v==='page');
+  document.getElementById('nav-home').classList.toggle('on', v==='home');
+  document.querySelector('.scroll').scrollTop=0;
+  history.replaceState(null,'','#'+v);
+}
+function openSheet(){document.getElementById('sheet').classList.add('open');document.getElementById('scrim').classList.add('open');}
+function closeSheet(){document.getElementById('sheet').classList.remove('open');document.getElementById('scrim').classList.remove('open');}
+let tt;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1400);}
+const h=(location.hash||'').replace('#','');
+if(h==='page') go('page');
+if(h==='sheet'){openSheet();}
+</script>
+</body>
+</html>
