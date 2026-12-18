@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>أهداف الشهر — الشاشة الرئيسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#37352f;
+    --ink-strong:#191918;
+    --grey:#787774;
+    --grey-2:#9b9a97;
+    --line:rgba(55,53,47,.09);
+    --panel:#f7f7f5;
+    --panel-2:#f1f1ef;
+    --blue:#2383e2;
+    --pad:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  .note{max-width:390px;margin:0 auto;padding:16px 20px 8px;font-size:11.5px;color:#8b8983;font-family:-apple-system,system-ui,sans-serif}
+  .note b{font-weight:600;color:#514f4a}
+  body{
+    background:#e9e8e5;color:var(--ink);
+    font-family:"Noto Sans Arabic",-apple-system,"SF Arabic",system-ui,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .app{width:390px;min-height:844px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+
+  /* top bar */
+  .bar{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;flex:none}
+  .bar .back{width:28px;height:28px;display:grid;place-items:center;color:var(--ink);margin-inline-start:-6px}
+  .bar .back svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bar .title{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--ink);min-width:0}
+  .bar .title .e{font-family:'Noto Color Emoji',"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:14px;line-height:1}
+  .bar .title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar .grow{flex:1}
+  .bar .act{width:30px;height:28px;display:grid;place-items:center;color:var(--ink)}
+  .bar .act svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* page */
+  .page{flex:1;padding:6px var(--pad) 0;overflow:hidden}
+  .picon{font-family:'Noto Color Emoji',"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:42px;line-height:1.05;margin-bottom:6px}
+  h1{font-size:30px;font-weight:600;line-height:1.28;margin:0 0 12px;color:var(--ink-strong)}
+
+  .props{display:flex;flex-direction:column}
+  .prop{display:flex;align-items:center;gap:8px;min-height:34px}
+  .prop .k{color:var(--grey);width:64px;flex:none;font-size:13px;white-space:nowrap}
+  .prop .v{color:var(--ink);font-weight:400;font-size:14px}
+  .prop .v.num{font-weight:500}
+
+  .hr{height:1px;background:var(--line);margin:14px 0 0}
+
+  h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:19px;font-weight:600;line-height:1.4;margin:18px 0 4px;color:var(--ink-strong)}
+  h2 .when{font-size:13px;font-weight:400;color:var(--grey-2)}
+
+  .todos{display:flex;flex-direction:column}
+  .todo{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:right;padding:9px 6px 7px;margin:0 -6px;border-radius:5px}
+  .todo:active{background:var(--panel-2)}
+  .todo .cb{
+    width:17px;height:17px;flex:0 0 17px;margin-top:4px;border:1.5px solid #d3d1cb;border-radius:3.5px;
+    background:#fff;display:grid;place-items:center;transition:background .1s,border-color .1s;
+  }
+  .todo .cb svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .todo .body{flex:1;min-width:0}
+  .todo .t{display:block;font-size:16px;line-height:1.55;color:var(--ink)}
+  .todo .m{display:block;font-size:13px;line-height:1.6;color:var(--grey-2);margin-top:1px}
+  .todo.done .cb{background:var(--blue);border-color:var(--blue)}
+  .todo.done .cb svg{opacity:1}
+  .todo.done .t{color:var(--grey-2);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(55,53,47,.35)}
+  .todo.done .m{color:#b7b6b2}
+
+  .callout{display:flex;gap:10px;background:var(--panel);border-radius:8px;padding:13px 14px;margin-top:16px}
+  .callout .ic{font-family:'Noto Color Emoji',"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:17px;line-height:1.6}
+  .callout .c{flex:1;min-width:0}
+  .callout .ch{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
+  .callout p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .callout a{display:inline-block;margin-top:7px;font-size:14px;color:var(--blue);text-decoration:none;font-weight:500}
+
+  .link{display:flex;align-items:center;gap:9px;width:100%;text-align:right;padding:10px 6px;margin:0 -6px;font-size:16px;color:var(--ink);border-radius:5px}
+  .link:active{background:var(--panel-2)}
+  .link .e{font-family:'Noto Color Emoji',"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:15px;line-height:1}
+  .link .lbl{flex:1;min-width:0}
+  .link svg{width:14px;height:14px;stroke:var(--grey-2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}
+
+  .add{display:flex;align-items:center;gap:8px;padding:8px 6px;margin:2px -6px 0;font-size:15px;color:var(--grey-2);border-radius:5px}
+  .add:active{background:var(--panel-2)}
+  .add .plus{width:15px;height:15px;display:grid;place-items:center}
+  .add .plus svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+  .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;background:#37352f;color:#fff;font-size:12.5px;
+    padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .18s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:.95}
+</style>
+</head>
+<body>
+<div class="note"><b>تصميم مقترح</b> · الشاشة الرئيسية · بيانات تجريبية</div>
+<div class="app" id="app">
+
+  <div class="bar">
+    <button class="back" aria-label="رجوع">
+      <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+    <div class="title"><span class="e">📓</span><span>أهداف الشهر</span></div>
+    <div class="grow"></div>
+    <button class="act" aria-label="خيارات">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
+    </button>
+  </div>
+
+  <div class="page">
+    <div class="picon">📓</div>
+    <h1>أهداف الشهر</h1>
+
+    <div class="props">
+      <div class="prop"><span class="k">الشهر</span><span class="v">ديسمبر ٢٠٢٦</span></div>
+      <div class="prop"><span class="k">التسجيل</span><span class="v">١٣ يوم من ١٨</span></div>
+      <div class="prop"><span class="k">الستريك</span><span class="v">٣ أيام على التوالي</span></div>
+    </div>
+
+    <div class="hr"></div>
+
+    <h2>النهاردة <span class="when">الجمعة ١٨ ديسمبر</span></h2>
+
+    <div class="todos" id="todos">
+      <button class="todo" data-done="0">
+        <span class="cb"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+        <span class="body">
+          <span class="t">أذاكر ساعة كل يوم</span>
+          <span class="m">٣ في الأسبوع · ٩ أيام الشهر ده</span>
+        </span>
+      </button>
+
+      <button class="todo done" data-done="1">
+        <span class="cb"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+        <span class="body">
+          <span class="t">قرآن يومي</span>
+          <span class="m">٧ في الأسبوع · ١١ يوم الشهر ده</span>
+        </span>
+      </button>
+
+      <button class="todo done" data-done="1">
+        <span class="cb"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+        <span class="body">
+          <span class="t">جيم ٣ مرات</span>
+          <span class="m">٣ في الأسبوع · ٦ أيام الشهر ده</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="callout">
+      <span class="ic">💡</span>
+      <div class="c">
+        <div class="ch">المراجعة الأسبوعية · ١١ ديسمبر</div>
+        <p>الأسبوع اللي فات مفيش فيه ولا يوم متسجل في التطبيق. يعني مفيش اتجاه أقدر أحكم عليه: مش هقولك إنك ماشي كويس ولا إنك ورا، ومش هخترع نمط مش موجود في البيانات.</p>
+        <a href="#" id="readreview">اقرأ المراجعة كاملة</a>
+      </div>
+    </div>
+
+    <button class="link" id="prayer">
+      <span class="e">🕌</span>
+      <span class="lbl">الصلوات</span>
+      <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+
+    <button class="add" id="addgoal">
+      <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      هدف جديد
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+  const todos = [...document.querySelectorAll('.todo')];
+  const toastEl = document.getElementById('toast');
+  let t;
+  todos.forEach(el => el.addEventListener('click', () => {
+    el.dataset.done = el.dataset.done === '1' ? '0' : '1';
+    el.classList.toggle('done', el.dataset.done === '1');
+  }));
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toastEl.classList.remove('show'), 1600);
+  }
+  document.getElementById('readreview').addEventListener('click', e => { e.preventDefault(); toast('شاشة المراجعة لسه متصممتش'); });
+  document.getElementById('prayer').addEventListener('click', () => toast('شاشة الصلوات لسه متصممتش'));
+  document.getElementById('addgoal').addEventListener('click', () => toast('إضافة هدف لسه مش متصممة'));
+</script>
+</body>
+</html>
